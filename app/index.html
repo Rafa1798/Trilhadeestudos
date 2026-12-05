@@ -769,6 +769,48 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 .tgl{width:40px;height:23px;border-radius:20px;background:var(--card-3);border:0;position:relative;cursor:pointer;transition:.2s;flex:none;} .tgl::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s;} .tgl.on{background:var(--blue);} .tgl.on::after{left:20px;}
 :root[data-layout="topo"] .nav-item{white-space:nowrap;}:root[data-layout="compacta"] .me-card{position:relative;}:root[data-layout="compacta"] .me-gear{position:absolute;right:-6px;bottom:-4px;transform:scale(.8);}
 
+.ev-gold.war-banner{border-color:rgba(255,200,80,.5);background:radial-gradient(420px 140px at 90% -20%,rgba(255,190,60,.25),transparent 70%),var(--card);animation:none;}
+.ev-teal.war-banner{border-color:rgba(52,211,153,.5);background:radial-gradient(420px 140px at 90% -20%,rgba(52,211,153,.22),transparent 70%),var(--card);animation:none;}
+.ev-gold .war-ico,.war-hero.ev-gold .war-big{border-color:rgba(255,200,80,.6);background:rgba(255,190,60,.14);} .ev-gold .war-ico svg,.ev-gold .war-big svg{stroke:#FFE08A;} .ev-gold .war-kick{color:#FFC94D;}
+.ev-teal .war-ico,.war-hero.ev-teal .war-big{border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.14);} .ev-teal .war-ico svg,.ev-teal .war-big svg{stroke:#8CF0C6;} .ev-teal .war-kick{color:#4BE3A0;}
+.war-hero.ev-gold{background:radial-gradient(260px 160px at 50% 110%,rgba(255,200,70,.5),transparent 70%),linear-gradient(180deg,#2A1B08,#3E2A0C)!important;}
+.war-hero.ev-teal{background:radial-gradient(260px 160px at 50% 110%,rgba(52,211,153,.45),transparent 70%),linear-gradient(180deg,#072019,#0C3A2C)!important;}
+.war-hero.ev-gold .war-rings i{border-color:rgba(255,215,120,.5);} .war-hero.ev-teal .war-rings i{border-color:rgba(120,240,190,.5);}
+
+/* ═══ ESTILO DO PAINEL CENTRAL (Início e Duelo) ═══ */
+/* Grade: cartões lado a lado */
+:root[data-panel="grade"] #view-home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;}
+:root[data-panel="grade"] #view-home>.card,:root[data-panel="grade"] #view-duel .card{margin-bottom:0;}
+:root[data-panel="grade"] #view-home>.page-head,:root[data-panel="grade"] #home-alerts,:root[data-panel="grade"] #today-card,:root[data-panel="grade"] #season-card{grid-column:1/-1;}
+:root[data-panel="grade"] #view-home .tile-grid{grid-template-columns:repeat(2,1fr);}
+:root[data-panel="grade"] .duel-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+:root[data-panel="grade"] .duel-grid>*{min-width:0;}
+:root[data-panel="grade"] #duel-body>.card,:root[data-panel="grade"] #duel-body>.war-banner{margin-bottom:16px;}
+/* Foco: coluna única, centralizada, visual limpo e grande */
+:root[data-panel="foco"] .page-grid{grid-template-columns:minmax(0,760px);justify-content:center;max-width:none;}
+:root[data-panel="foco"] .col-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;}
+:root[data-panel="foco"] .col-rail>.card:first-child{grid-column:1/-1;}
+:root[data-panel="foco"] .duel-grid{grid-template-columns:1fr;}
+:root[data-panel="foco"] #view-home .card:not(.today-card):not(#season-card){border-radius:22px;}
+:root[data-panel="foco"] .today-card{padding:30px 32px;border-radius:26px;text-align:center;} :root[data-panel="foco"] .today-card .page-title,:root[data-panel="foco"] .today-card .num{font-size:inherit;}
+:root[data-panel="foco"] #view-home .tile-grid{grid-template-columns:repeat(3,1fr);}
+:root[data-panel="foco"] .page-head{justify-content:center;text-align:center;flex-direction:column;align-items:center;gap:12px;}
+:root[data-panel="foco"] .page-actions{justify-content:center;}
+.pnl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;}
+
+.pop.gold{border-color:rgba(255,200,80,.6);} .pop.gold .pop-k{color:#FFC94D;}
+.duo-patch{display:inline-flex;align-items:center;gap:11px;margin-top:10px;padding:7px 15px 7px 8px;border-radius:14px;background:linear-gradient(135deg,rgba(255,90,60,.18),rgba(255,180,60,.12));border:1px solid rgba(255,150,60,.6);box-shadow:0 0 18px rgba(255,120,40,.22);animation:duoGlow 3.4s ease-in-out infinite alternate;}
+@keyframes duoGlow{from{box-shadow:0 0 12px rgba(255,120,40,.18);}to{box-shadow:0 0 24px rgba(255,150,60,.42);}}
+.duo-ico{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 75%,rgba(255,120,40,.3),rgba(24,10,6,.95));border:1.5px solid rgba(255,170,70,.8);flex:none;}
+.duo-ico .duo-h{width:26px;height:26px;color:#FFB04A;fill:currentColor;filter:drop-shadow(0 0 5px rgba(255,130,40,.9));animation:duoPulse 2.8s ease-in-out infinite;}
+@keyframes duoPulse{0%,100%{color:#FF9A3C;}50%{color:#FFD27A;}}
+.duo-fl{position:absolute;bottom:72%;width:14px;height:17px;transform-origin:50% 100%;animation:flick 1.8s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,120,30,.9));}
+.duo-fl svg{width:100%;height:100%;fill:url(#gFlame);stroke:none;} .duo-fl.a{left:2px;bottom:66%;animation-delay:-.5s;width:11px;height:14px;} .duo-fl.b{left:13px;bottom:74%;width:16px;height:21px;} .duo-fl.c{right:2px;bottom:66%;animation-delay:-1.1s;width:11px;height:14px;}
+.duo-ico.big{width:64px;height:64px;} .duo-ico.big .duo-h{width:40px;height:40px;} .duo-ico.big .duo-fl.b{left:23px;width:18px;height:22px;} .duo-ico.big .duo-fl.a{left:8px;width:13px;height:16px;} .duo-ico.big .duo-fl.c{right:8px;width:13px;height:16px;}
+.duo-txt b{display:block;font-size:13.5px;background:linear-gradient(90deg,#FFD27A,#FF8A4C);-webkit-background-clip:text;background-clip:text;color:transparent;} .duo-txt small{display:block;font-size:11px;color:var(--text-2);margin-top:1px;}
+.duo-pair{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0 6px;} .duo-who{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;} .duo-mid{padding-top:14px;}
+.duo-got{text-align:center;font-size:13px;color:var(--text-2);margin-bottom:10px;} .duo-got b{color:#FFB04A;}
+
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -945,6 +987,7 @@ const CREST_ESPCEX='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJkAAADICAYAAA
 //  ÍCONES
 // ════════════════════════════════════════════════
 const IC = {
+  hands:'<path d="M1.5 8h3.2v9H1.5zM19.3 8h3.2v9h-3.2z" fill="currentColor" stroke="none"/><path d="M4.7 9l4.6-1.9c.8-.3 1.6-.2 2.3.2l1.3.8 2.6-1.4c.6-.3 1.3-.2 1.8.2l1.6 1.2c.5.4.7 1 .5 1.6l-.2.6" fill="currentColor" stroke="none"/><path d="M4.7 9.2v6.6l3.2 2.3c.7.5 1.6.4 2.1-.2l.2-.3.5.3c.7.4 1.5.2 2-.4l.3-.4.4.2c.7.3 1.4 0 1.8-.6l.2-.4.3.1c.6.2 1.3-.1 1.6-.7l.9-1.6V10l-2.4-1.9-2.7 1.5c-.9.5-2 .4-2.8-.2L8.5 8.3 4.7 9.2z" fill="currentColor" stroke="none"/><path d="M9.2 14.2l2.3 1.8M11.3 12.6l2.8 2.1M13.5 11.2l2.6 1.9" stroke="#1a0a05" stroke-width="1.1" fill="none"/>',
   flame:'<path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
   sun:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M5 9l2 2M19 9l-2 2"/>',
   moon:'<path d="M20 14a8 8 0 1 1-9.9-9.9A7 7 0 0 0 20 14z"/>',
@@ -1175,7 +1218,7 @@ async function save(){
 //  NÚCLEO: dias, XP, nível, ofensiva, conquistas
 // ════════════════════════════════════════════════
 function newDay(k){
-  return { key:k, secs:0, timerSecs:0, manualSecs:0, bySubject:{}, n:0, maxTimer:0, early:false, owl:false, q:0, qc:0, qxp:0, xp:0, done:[] };
+  return { key:k, goldSecs:0, goldQxp:0, secs:0, timerSecs:0, manualSecs:0, bySubject:{}, n:0, maxTimer:0, early:false, owl:false, q:0, qc:0, qxp:0, xp:0, done:[] };
 }
 // ════════ GUERRA FRIA (evento surpresa: 3 dias por mês, sorteio determinístico igual nos dois apps) ════════
 const WAR = { bonus:1000, mult:2, ptsHour:100, ptsOk:5, ptsWrong:2 };
@@ -1188,12 +1231,42 @@ function warDaysFor(ym){
 }
 function isWarDay(k){ return warDaysFor(k.slice(0, 7)).includes(k) && k >= (settings.warStart || '9999-99-99'); }
 function warPts(d){ return d ? Math.round(d.secs / 3600 * WAR.ptsHour + (d.qc || 0) * WAR.ptsOk + Math.max(0, (d.q || 0) - (d.qc || 0)) * WAR.ptsWrong) : 0; }
+function missionState(k, days){
+  days = days || CTX.days;
+  const rows = [{ self:true, name:profile.name, avatar:profile.avatar, rank:(CTX ? CTX.rank.id : 'bronze'), secs:(days[k] ? days[k].secs : 0) }];
+  Object.values(crew).forEach(c => { if (c && c.days) rows.push({ self:false, name:c.name, avatar:c.avatar, rank:rankOf(c.lifetimeXp || 0).id, secs:(c.days[k] ? c.days[k].secs : 0) }); });
+  const target = EVX.missionHours * 3600 * rows.length, total = rows.reduce((a, r) => a + r.secs, 0);
+  return { k, rows, target, total, ok:rows.length >= 2 && total >= target && rows.every(r => r.secs >= 3600) };
+}
 function warBoard(k, days){
   days = days || CTX.days;
   const rows = [{ self:true, id:profile.id, name:profile.name, avatar:profile.avatar, rank:(CTX ? CTX.rank.id : 'bronze'), pts:warPts(days[k]) }];
   Object.values(crew).forEach(c => { if (c && c.days) rows.push({ self:false, id:c.id, name:c.name, avatar:c.avatar, rank:rankOf(c.lifetimeXp || 0).id, pts:warPts(c.days[k]) }); });
   return rows.sort((a, b) => b.pts - a.pts);
 }
+// ════════ EVENTOS SURPRESA (sorteio determinístico por mês, igual nos dois apps) ════════
+const EVX = { missionBonus:600, missionHours:5, goldMult:2 };
+// Hora Dourada: 1 janela de 6h por semana, em dia e hora sorteados (igual para todos)
+function goldenFor(date){
+  const mon = mondayOf(date), mk = dateKey(mon), r = warRng('hd2:' + mk), d1 = Math.floor(r() * 7), d2 = (d1 + 2 + Math.floor(r() * 4)) % 7, out = [];
+  for (const off of [d1, d2]) {
+    const day = addDays(mon, off), k = dateKey(day), h = 6 + Math.floor(r() * 11); if (k < (settings.warStart || '9999-99-99')) continue;
+    const s = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, 0, 0); out.push({ k, s, e:new Date(s.getTime() + 6 * 3600e3) });
+  }
+  return out;
+}
+function goldenNow(){ const n = new Date(); return goldenFor(n).find(g => n >= g.s && n < g.e) || null; }
+function evSchedule(ym){
+  const r = warRng('ev2-db:' + ym), taken = warDaysFor(ym).map(k => +k.slice(8)), out = {};
+  const dim = new Date(+ym.slice(0, 4), +ym.slice(5), 0).getDate();
+  [['mission', 3, 8], ['mission', 9, 14], ['mission', 15, 19], ['mission', 20, 24], ['mission', 25, 29]].forEach(([t, a, b0]) => {
+    const b = Math.min(b0, dim); let d = a + Math.floor(r() * (b - a + 1)), g = 0;
+    while (taken.some(x => Math.abs(x - d) < 2) && g++ < 40) d = a + Math.floor(r() * (b - a + 1));
+    taken.push(d); out[ym + '-' + String(d).padStart(2, '0')] = t;
+  });
+  return out;
+}
+function evOf(k){ return k >= (settings.warStart || '9999-99-99') ? (evSchedule(k.slice(0, 7))[k] || null) : null; }
 function buildDays(){
   const days = {}; const get = k => days[k] || (days[k] = newDay(k));
   for (const s of sessions) {
@@ -1206,6 +1279,7 @@ function buildDays(){
     else {
       d.timerSecs += s.duration;
       if (s.duration > d.maxTimer) d.maxTimer = s.duration;
+      for (const gw of goldenFor(dt)) { const ov = Math.min(dt.getTime(), gw.e.getTime()) - Math.max(dt.getTime() - s.duration * 1000, gw.s.getTime()); if (ov > 0) d.goldSecs += ov / 1000; }
       const sh = new Date(dt.getTime() - s.duration*1000).getHours(), eh = dt.getHours();
       if (sh >= 4 && sh < 7) d.early = true;
       if (eh >= 23 || eh < 4) d.owl = true;
@@ -1215,10 +1289,12 @@ function buildDays(){
     const dt = new Date(q.date); if (isNaN(dt)) continue;
     const d = get(dateKey(dt));
     d.q += q.done; d.qc += q.correct; d.qxp += qLogXP(q);
+    if (goldenFor(dt).some(g => dt >= g.s && dt < g.e)) d.goldQxp += qLogXP(q);
   }
   for (const k in days) {
     const d = days[k]; let x = hoursXP(d.secs) + d.qxp; d.done = [];
     for (const c of CHALLENGES) if (c.val(d) >= c.goal) { d.done.push(c.id); x += c.xp; }
+    x += Math.round(d.goldSecs / 3600 * 10 * (EVX.goldMult - 1) + d.goldQxp * (EVX.goldMult - 1));
     d.baseXp = x; d.xp = x; d.mult = 1; d.run = 0;
   }
   // multiplicador de ofensiva: vale a partir de settings.multStart (histórico antigo mantém o XP original)
@@ -1306,6 +1382,12 @@ function recompute(){
     if (win) { days[k].xp += WAR.bonus; days[k].warWin = true; }
     wars.push({ k, board:bd, win, winner:(top.pts > 0 && !tie) ? top : null });
   }
+  const missions = [];
+  for (const k of Object.keys(days).sort()) {
+    if (k >= todayK0 || evOf(k) !== 'mission') continue;
+    const m = missionState(k, days); if (m.ok) { days[k].xp += EVX.missionBonus; days[k].missionWin = true; }
+    missions.push(m);
+  }
   let xp = 0, totalSecs = 0, totalQ = 0, totalQC = 0;
   for (const k of keys) { const d = days[k]; xp += d.xp; totalSecs += d.secs; totalQ += d.q; totalQC += d.qc; }
   const todayKey = dateKey(new Date());
@@ -1314,7 +1396,7 @@ function recompute(){
   for (const k of keys) { const m = k.slice(0, 7); seasons[m] = (seasons[m] || 0) + days[k].xp; }
   const ym = todayKey.slice(0, 7);
   CTX = { days, keys, xp, totalSecs, totalQ, totalQC, todayKey, streak:st.cur, bestStreak:st.best, rank:rankOf(xp), level:levelOf(xp), ach:[],
-    seasons, ym, seasonXp:seasons[ym] || 0, mult:multFor(st.cur), wars };
+    seasons, ym, seasonXp:seasons[ym] || 0, mult:multFor(st.cur), wars, missions, duoWins:missions.filter(m => m.ok).length };
   CTX.ach = unlockedIds();
 }
 function rolling24(){
@@ -1366,12 +1448,12 @@ function crewStatus(c){
 function selfEntity(){
   return { isSelf:true, id:profile.id, name:profile.name, exam:profile.exam, avatar:profile.avatar, bg:profile.bg, xp:CTX.xp,
     days:CTX.days, streak:CTX.streak, ach:{ ids:CTX.ach, total:ACH_DEFS.length }, h24:rolling24(), status:selfStatus(),
-    seasons:CTX.seasons, seasonXp:CTX.seasonXp };
+    seasons:CTX.seasons, seasonXp:CTX.seasonXp, duo:CTX.duoWins || 0 };
 }
 function crewEntity(c){
   return { isSelf:false, id:c.id, name:c.name, exam:c.exam, avatar:c.avatar, bg:c.bg, xp:c.lifetimeXp, days:c.days,
     streak:c.streak, ach:{ ids:(c.ach && c.ach.ids) || [], total:ACH_DEFS.length }, h24:null, status:crewStatus(c),
-    seasons:c.season || {}, seasonXp:(c.season || {})[CTX.ym] || 0 };
+    seasons:c.season || {}, seasonXp:(c.season || {})[CTX.ym] || 0, duo:c.duo || 0 };
 }
 
 
@@ -1494,7 +1576,7 @@ function renderHome(){
     if (gap >= 7) alerts.push({ s, gap });
   }
   alerts.sort((a,b) => b.gap - a.gap);
-  $('home-alerts').innerHTML = warBannerHTML() + alerts.slice(0,2).map(a => `<div class="alert"><i>!</i><div><b>${esc(a.s)}</b> está parada há ${a.gap} dias. Que tal uma sessão curta hoje?</div></div>`).join('');
+  $('home-alerts').innerHTML = warBannerHTML() + goldBannerHTML() + evBannerHTML() + alerts.slice(0,2).map(a => `<div class="alert"><i>!</i><div><b>${esc(a.s)}</b> está parada há ${a.gap} dias. Que tal uma sessão curta hoje?</div></div>`).join('');
 
   const secs = todaySecsLive(), pct = Math.min(100, secs / dailyGoalSecs * 100), left = dailyGoalSecs - secs;
   $('today-card').innerHTML = `
@@ -1690,7 +1772,7 @@ function renderDuel(){
     ${histAll.slice(0, 6).map(h => `<div class="hist"><div class="hist-l"><div class="hist-t">Semana ${isoWeek(h.mon)}</div></div><div class="hist-r"><span class="num" style="font-size:12.5px;color:var(--text-2)">${fmtXP(h.me)} × ${fmtXP(h.ot)} XP</span><span class="chip xs ${h.win === 'me' ? 'green' : h.win === 'rv' ? 'amber' : ''}">${h.win === 'me' ? 'Vitória' : h.win === 'rv' ? 'Derrota' : 'Empate'}</span></div></div>`).join('')}
     ${tl.length ? `<div class="card-label" style="margin:14px 0 6px">Resenha</div><div class="taunt-log">${tl.slice(-5).reverse().map(t => `<div class="${t.dir === 'in' ? 'in' : 'out'}"><b>${t.dir === 'in' ? esc(t.name) : 'Você'}:</b> ${esc(t.text)}<em>${relTime(t.ts)}</em></div>`).join('')}</div>` : ''}</div>` : '';
 
-  $('duel-body').innerHTML = `${warBannerHTML()}${liveStrip}
+  $('duel-body').innerHTML = `${warBannerHTML()}${goldBannerHTML()}${evBannerHTML()}${liveStrip}
     <div class="card"><div class="vs-head">
       <div class="vs-player" style="cursor:pointer" onclick="navigate('profile')">${entAvatar(me, 76, { badge:true })}<div style="min-width:0"><div class="vs-name">${nameHTML(me.name, mr.id)}</div><div class="vs-rank ${'c-' + mr.id}">${mr.name}</div><div class="vs-xp num">${fmtXP(CTX.xp)} XP ${multHTML(CTX.streak, 'xs')}</div></div></div>
       <div class="vs-mid"><div class="vs-vs">VS</div><span class="vs-lead ${lead}">${leadTxt}</span>${todayTxt}<button class="btn sm taunt-btn" onclick="openTaunt('${esc(rv.id)}')">${icon('bolt')}Provocar</button></div>
@@ -1754,7 +1836,7 @@ function profileCardHTML(ent, tab, edit){
       <div class="pf-av">${entAvatar(ent, 112, { badge:true, dot:true })}</div>
       <div class="pf-name">${nameHTML(ent.name, r.id)}</div>
       <div class="pf-status st-${st.kind}"><i></i>${esc(st.text)}</div>
-      <div class="pf-line">${icon('shield')}<span class="rk c-${r.id}">${r.name}</span><span class="chip">Nível ${lv}</span>${ent.exam ? `<span class="chip blue exam-chip">${CRESTS[ent.exam] ? crestHTML(ent.exam, 16) : ''}${esc(ent.exam)}</span>` : ''}</div>
+      <div class="pf-line">${icon('shield')}<span class="rk c-${r.id}">${r.name}</span><span class="chip">Nível ${lv}</span>${ent.exam ? `<span class="chip blue exam-chip">${CRESTS[ent.exam] ? crestHTML(ent.exam, 16) : ''}${esc(ent.exam)}</span>` : ''}</div>${ent.duo > 0 ? duoPatchHTML(ent.duo) : ''}
       <div class="pf-xp"><div class="pf-xp-top"><span><b class="num">${fmtXP(ent.xp)}</b> XP</span><span>${nr ? 'Próxima: ' + nr.name + ' (' + fmtXP(nr.min) + ')' : 'Rank máximo'}</span></div>
         <div class="bar"><i style="width:${rankProgress(ent.xp).toFixed(1)}%"></i></div></div>
       ${streakBlockHTML(ent)}${seasonBlockHTML(ent)}
@@ -1815,6 +1897,44 @@ function warEndHTML(w){
     <div class="pf-sec"><span class="card-label">Placar final</span></div>${warBoardHTML(w.board, 5)}
     <div class="pf-btns"><button class="btn primary" onclick="nextRecap()">Fechar</button></div></div>`;
 }
+function duoPairHTML(){
+  const me = selfEntity(), fr = getRival() ? crewEntity(getRival()) : null;
+  const one = e => e ? `<div class="duo-who">${avatarHTML(e, 56)}<b>${esc(e.name)}</b></div>` : '';
+  return `<div class="duo-pair">${one(me)}<div class="duo-mid"><span class="duo-ico big"><i class="duo-fl a"><svg viewBox="0 0 24 24">${IC.flame}</svg></i><i class="duo-fl b"><svg viewBox="0 0 24 24">${IC.flame}</svg></i><i class="duo-fl c"><svg viewBox="0 0 24 24">${IC.flame}</svg></i><svg class="duo-h" viewBox="0 0 24 24">${IC.hands}</svg></span></div>${one(fr)}</div><div class="duo-got"><b>Dupla Imbatível</b> desbloqueada no perfil de vocês</div>`;
+}
+
+// ════════ EVENTOS SURPRESA: UI ════════
+function evBannerHTML(){
+  const k = CTX.todayKey, t = evOf(k); if (!t) return '';
+  const m = missionState(k), pct = Math.min(100, m.total / m.target * 100), hm = s => fmtHM(s);
+  return `<div class="war-banner ev-teal"><div class="war-top"><div class="war-ico">${icon('target')}</div><div><div class="war-kick">EVENTO · HOJE</div><div class="war-title">${m.ok ? 'Missão cumprida!' : 'Missão da tripulação'}</div></div><div class="war-left"><span>recompensa</span><b class="num">+${EVX.missionBonus} XP</b></div></div>
+    <div class="war-sub">Juntos: <b>${hm(m.total)}</b> de <b>${hm(m.target)}</b> · todos precisam de pelo menos 1h.</div><div class="war-bar" style="height:8px"><i style="width:${pct.toFixed(0)}%"></i></div>
+    <div class="war-board" style="margin-top:12px">${m.rows.map(r => `<div class="war-row ${r.secs >= 3600 ? 'me' : ''}">${avatarHTML({ avatar:r.avatar, name:r.name, rank:r.rank, size:28 })}<div class="war-who"><b>${esc(r.name)}</b></div><span class="war-pts num">${hm(r.secs)}</span></div>`).join('')}</div></div>`;
+}
+function evIntroHTML(t){
+  const prize = false;
+  return `<div class="pf-banner war-hero ${prize ? 'ev-gold' : 'ev-teal'}"><div class="war-rings"><i></i><i></i><i></i></div><div class="war-big">${icon(prize ? 'star' : 'target')}</div></div>
+    <div class="pf-body war-body"><div class="recap-kicker war-k">EVENTO SURPRESA</div><div class="pf-name">${prize ? 'Matéria Premiada' : 'Missão da Tripulação'}</div>
+    <div class="recap-sub">${`Hoje a tripulação precisa estudar junta. Meta: <b>${EVX.missionHours}h por pessoa</b> somadas, com <b>no mínimo 1h</b> de cada um. Se der certo, cada um ganha <b>+${EVX.missionBonus} XP</b>.`}</div>
+    <div class="pf-btns"><button class="btn primary" onclick="nextRecap()">Bora</button></div></div>`;
+}
+function evEndHTML(m){
+  const dt = keyToDate(m.k).toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'2-digit' });
+  return `<div class="pf-banner war-hero ev-teal ${m.ok ? 'won' : ''}"><div class="war-rings"><i></i><i></i><i></i></div><div class="war-big">${icon(m.ok ? 'trophy' : 'target')}</div></div>
+    <div class="pf-body war-body"><div class="recap-kicker war-k">MISSÃO ENCERRADA · ${esc(dt)}</div><div class="pf-name">${m.ok ? `Missão cumprida! +${EVX.missionBonus} XP` : 'Missão não cumprida'}</div>
+    <div class="recap-sub">${m.ok ? 'A tripulação bateu a meta junta.' : `Fizeram ${fmtHM(m.total)} de ${fmtHM(m.target)}${m.rows.some(r => r.secs < 3600) ? ', e alguém ficou abaixo de 1h' : ''}. Na próxima.`}</div>
+    ${m.ok ? duoPairHTML() : ''}<div class="pf-btns"><button class="btn primary" onclick="nextRecap()">Fechar</button></div></div>`;
+}
+
+function goldBannerHTML(){
+  const g = goldenNow(); if (!g) return '';
+  const left = Math.max(0, g.e - Date.now()), m = Math.floor(left / 6e4), hh = String(g.e.getHours()).padStart(2, '0') + ':' + String(g.e.getMinutes()).padStart(2, '0');
+  return `<div class="war-banner ev-gold gold-now"><div class="war-top"><div class="war-ico">${icon('sun')}</div><div><div class="war-kick">EVENTO · AGORA</div><div class="war-title">Hora Dourada: XP em dobro</div></div><div class="war-left"><span>termina em</span><b class="num">${Math.floor(m / 60)}h${pad(m % 60)}m</b></div></div><div class="war-sub">Tudo que você estudar até <b>${hh}</b> vale ${EVX.goldMult}x de XP.</div></div>`;
+}
+function duoPatchHTML(n){
+  const fl = c => `<i class="duo-fl ${c}"><svg viewBox="0 0 24 24">${IC.flame}</svg></i>`;
+  return `<div class="duo-patch"><span class="duo-ico">${fl('a')}${fl('b')}${fl('c')}<svg class="duo-h" viewBox="0 0 24 24">${IC.hands}</svg></span><span class="duo-txt"><b>Dupla Imbatível</b><small>Missão da tripulação cumprida${n > 1 ? ' · ' + n + 'x' : ''}</small></span></div>`;
+}
 
 
 // ════════════════════════════════════════════════
@@ -1866,7 +1986,15 @@ const LAYOUTS = [
   { id:'topo', name:'Topo', d:'Menu em barra', prev:'<i style="left:5px;right:5px;top:5px;height:9px"></i><i class="a" style="left:9px;top:8px;width:20px;height:3px"></i><i style="left:5px;top:19px;right:5px;bottom:5px"></i>' },
   { id:'compacta', name:'Compacta', d:'Só ícones', prev:'<i style="left:5px;top:5px;bottom:5px;width:7px"></i><i class="a" style="left:7px;top:9px;width:3px;height:3px"></i><i style="left:18px;top:8px;right:6px;bottom:6px"></i>' }
 ];
+const PANELS = [
+  { id:'classico', name:'Clássico', d:'Como é hoje', prev:'<i style="left:5px;top:5px;width:36px;bottom:5px"></i><i style="right:5px;top:5px;width:16px;bottom:5px" class="a"></i>' },
+  { id:'grade', name:'Grade', d:'Cartões lado a lado', prev:'<i style="left:5px;top:5px;right:5px;height:12px"></i><i style="left:5px;top:21px;width:25px;bottom:5px"></i><i style="right:5px;top:21px;width:25px;bottom:5px" class="a"></i>' },
+  { id:'foco', name:'Foco', d:'Uma coluna centralizada', prev:'<i style="left:18px;top:5px;right:18px;height:14px" class="a"></i><i style="left:18px;top:23px;right:18px;bottom:5px"></i>' }
+];
+function setPanel(id){ settings.panel = id; applyLayout(); save(); renderThemeCard(); }
 function applyLayout(){
+  const pn = PANELS.find(x => x.id === settings.panel) ? settings.panel : 'classico';
+  if (pn === 'classico') document.documentElement.removeAttribute('data-panel'); else document.documentElement.setAttribute('data-panel', pn);
   const l = LAYOUTS.find(x => x.id === settings.layout) ? settings.layout : 'lateral';
   if (l === 'lateral') document.documentElement.removeAttribute('data-layout'); else document.documentElement.setAttribute('data-layout', l);
   document.querySelectorAll('.nav-item').forEach(n => { n.title = n.textContent.trim(); });
@@ -1886,10 +2014,12 @@ function playPing(){
 }
 function toggleSound(){ settings.sound = settings.sound === false; save(); renderThemeCard(); if (settings.sound !== false) playPing(); }
 function renderThemeCard(){
-  const cur = THEMES.find(x => x.id === settings.theme) ? settings.theme : 'azul', lay = LAYOUTS.find(x => x.id === settings.layout) ? settings.layout : 'lateral';
+  const cur = THEMES.find(x => x.id === settings.theme) ? settings.theme : 'azul', lay = LAYOUTS.find(x => x.id === settings.layout) ? settings.layout : 'lateral', pnl = PANELS.find(x => x.id === settings.panel) ? settings.panel : 'classico';
   $('theme-card').innerHTML = `<div class="card-head"><span class="card-label">Aparência</span></div>
     <div class="sec-sub" style="margin-top:0">Estrutura do app</div>
     <div class="lay-grid">${LAYOUTS.map(l => `<button class="lay-opt ${lay === l.id ? 'on' : ''}" onclick="setLayout('${l.id}')"><div class="lay-prev">${l.prev}</div><b>${l.name}</b><small>${l.d}</small></button>`).join('')}</div>
+    <div class="sec-sub">Painel central (Início e Duelo)</div>
+    <div class="lay-grid" style="margin-top:10px">${PANELS.map(l => `<button class="lay-opt ${pnl === l.id ? 'on' : ''}" onclick="setPanel('${l.id}')"><div class="lay-prev">${l.prev}</div><b>${l.name}</b><small>${l.d}</small></button>`).join('')}</div>
     <div class="sec-sub">Cor do tema</div>
     <div class="theme-grid" style="margin-top:10px">${THEMES.map(t => `<button class="theme-opt ${cur === t.id ? 'on' : ''}" onclick="setTheme('${t.id}')">
       <div class="theme-prev" style="background:${t.p[0]}"><i class="tp-side" style="background:${t.p[1]}"></i><div class="tp-main"><i class="tp-card" style="background:${t.p[2]}"></i><i class="tp-acc" style="background:${t.p[3]}"></i></div></div><b>${t.name}</b></button>`).join('')}</div>
@@ -2508,6 +2638,10 @@ function checkRecaps(){
   if (settings.seenWeek !== mk) { const lm = addDays(thisMon, -7), a = weekAgg(CTX.days, lm); if (a.secs > 0 || a.q > 0) q.push({ t:'w', mon:lm }); settings.seenWeek = mk; }
   (CTX.wars || []).forEach(w => { if (!settings.warSeen.includes(w.k)) { settings.warSeen.push(w.k); if (w.board[0].pts > 0) q.push({ t:'we', w }); } });
   settings.warSeen = settings.warSeen.slice(-24);
+  settings.evSeen = settings.evSeen || [];
+  (CTX.missions || []).forEach(m => { if (!settings.evSeen.includes(m.k)) { settings.evSeen.push(m.k); if (m.rows.some(r => r.secs > 0)) q.push({ t:'ee', m }); } });
+  const tEv = evOf(CTX.todayKey); if (tEv && settings.evIntro !== CTX.todayKey) { settings.evIntro = CTX.todayKey; q.push({ t:'ev', ev:tEv }); }
+  settings.evSeen = settings.evSeen.slice(-24);
   if (isWarDay(CTX.todayKey) && settings.warIntro !== CTX.todayKey) { settings.warIntro = CTX.todayKey; q.push({ t:'war' }); }
   save();
   if (q.length) { RECAPQ = q; showRecap(); }
@@ -2516,9 +2650,9 @@ function openLastWeekRecap(){ RECAPQ = [{ t:'w', mon:addDays(mondayOf(new Date()
 function nextRecap(){ closeSheet(); if (RECAPQ.length) setTimeout(showRecap, 260); }
 function showRecap(){
   const it = RECAPQ.shift(); if (!it) return;
-  const html = it.t === 'w' ? recapWeekHTML(it.mon) : it.t === 'm' ? recapMonthHTML(it.ym) : it.t === 'war' ? warIntroHTML() : warEndHTML(it.w);
+  const html = it.t === 'w' ? recapWeekHTML(it.mon) : it.t === 'm' ? recapMonthHTML(it.ym) : it.t === 'war' ? warIntroHTML() : it.t === 'ev' ? evIntroHTML(it.ev) : it.t === 'ee' ? evEndHTML(it.m) : warEndHTML(it.w);
   openSheet(html, 'prof');
-  if (it.t === 'm' || (it.t === 'we' && it.w.win)) confetti();
+  if (it.t === 'm' || (it.t === 'we' && it.w.win) || (it.t === 'ee' && it.m.ok)) confetti();
 }
 function recapHead(kicker, title, sub){
   const r = CTX.rank;
@@ -2755,6 +2889,18 @@ function onUpdateStatus(d){
   if (d.state === 'ready' && prev !== 'ready') { showPop({ kind:'up', k:'Atualização pronta', title:'Trilha ' + (d.version || ''), text:'Clique no botão verde da barra lateral para reiniciar quando quiser.', ms:9000 }); if (!window.__timerRunning) setTimeout(showUpdateSheet, 600); }
 }
 if (window.electronAPI && window.electronAPI.onUpdate) window.electronAPI.onUpdate(onUpdateStatus);
+
+// Hora Dourada: aviso quando a janela começa
+function checkGolden(){
+  const g = goldenNow(); if (!g) return;
+  const id = g.s.toISOString();
+  if (settings.goldSeen === id) return;
+  settings.goldSeen = id; save();
+  if (settings.sound !== false) playPing();
+  showPop({ kind:'gold', k:'Evento surpresa', title:'Hora Dourada começou!', text:'Até ' + String(g.e.getHours()).padStart(2, '0') + ':' + String(g.e.getMinutes()).padStart(2, '0') + ' todo XP de estudo vale em dobro.', ms:12000 });
+  try { renderHome(); renderDuel(); } catch (e) {}
+}
+setTimeout(checkGolden, 2500); setInterval(checkGolden, 20000);
 
 </script>
 </body></html>
