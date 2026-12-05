@@ -724,6 +724,51 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 .upd-btn.busy i{background:var(--blue);box-shadow:0 0 0 3px rgba(var(--blue-rgb),.25);}
 .upd-bar{height:4px;border-radius:9px;background:var(--card-3);overflow:hidden;margin-top:6px;} .upd-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue-hi));transition:width .3s;border-radius:9px;box-shadow:none;}
 
+/* ═══ ESTRUTURA DO APP (3 layouts) ═══ */
+.nav-item{position:relative;}
+/* — Compacta: barra lateral só com ícones — */
+:root[data-layout="compacta"] .app{grid-template-columns:78px minmax(0,1fr);}
+:root[data-layout="compacta"] .side{padding:14px 10px;align-items:center;}
+:root[data-layout="compacta"] .brand{padding:4px 0 16px;justify-content:center;} :root[data-layout="compacta"] .brand>div:last-child{display:none;}
+:root[data-layout="compacta"] .nav{align-items:center;width:100%;}
+:root[data-layout="compacta"] .nav-item{font-size:0;gap:0;justify-content:center;padding:0;width:46px;height:44px;}
+:root[data-layout="compacta"] .nav-item:hover{transform:none;} :root[data-layout="compacta"] .nav-item svg{width:20px;height:20px;}
+:root[data-layout="compacta"] .pill-live{position:absolute;top:6px;right:6px;width:8px;height:8px;padding:0;font-size:0;border-radius:50%;}
+:root[data-layout="compacta"] .side-title,:root[data-layout="compacta"] .legend,:root[data-layout="compacta"] .save-chip span{display:none;}
+:root[data-layout="compacta"] .side-title{display:block;height:1px;font-size:0;margin:16px 6px 12px;background:var(--line);padding:0;}
+:root[data-layout="compacta"] #crew-list{width:100%;display:flex;flex-direction:column;align-items:center;}
+:root[data-layout="compacta"] .crew-item{width:auto;padding:4px;border-radius:50%;background:none;border-color:transparent;}
+:root[data-layout="compacta"] .crew-item>div[style*="flex:1"],:root[data-layout="compacta"] #crew-list .note{display:none;}
+:root[data-layout="compacta"] .invite{font-size:0;width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;} :root[data-layout="compacta"] .invite::before{content:'+';font-size:20px;}
+:root[data-layout="compacta"] .me-card{padding:6px;border-radius:50%;background:none;border-color:transparent;} :root[data-layout="compacta"] .me-card>div:not(.avt){display:none;}
+:root[data-layout="compacta"] .upd-btn{width:44px;height:44px;padding:0;justify-content:center;font-size:0;margin:10px 0 0;} :root[data-layout="compacta"] .upd-btn>div{display:none;}
+/* — Topo: menu em barra horizontal — */
+:root[data-layout="topo"] .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);}
+:root[data-layout="topo"] .side{flex-direction:row;align-items:center;gap:6px;padding:10px 22px;border-right:0;border-bottom:1px solid var(--line);overflow:visible;}
+:root[data-layout="topo"] .brand{padding:0 18px 0 0;} :root[data-layout="topo"] .brand-sub{display:none;}
+:root[data-layout="topo"] .nav{flex-direction:row;gap:2px;width:auto;}
+:root[data-layout="topo"] .nav-item{width:auto;height:38px;padding:0 13px;gap:8px;font-size:13.5px;} :root[data-layout="topo"] .nav-item:hover{transform:none;}
+:root[data-layout="topo"] .side-title,:root[data-layout="topo"] .legend,:root[data-layout="topo"] .save-chip,:root[data-layout="topo"] #crew-list .note{display:none;}
+:root[data-layout="topo"] #crew-list{display:flex;gap:6px;margin-left:auto;}
+:root[data-layout="topo"] .crew-item{width:auto;margin:0;padding:4px 12px 4px 4px;border-radius:30px;gap:8px;} :root[data-layout="topo"] .crew-status{display:none;} :root[data-layout="topo"] .crew-name{font-size:12.5px;}
+:root[data-layout="topo"] .invite{width:auto;margin:0;padding:0 12px;height:36px;font-size:12px;white-space:nowrap;}
+:root[data-layout="topo"] .me-card{margin:0 0 0 6px;padding:5px 12px 5px 5px;border-radius:30px;} :root[data-layout="topo"] .me-card .me-xp,:root[data-layout="topo"] .me-card .bar,:root[data-layout="topo"] .me-card .me-bar{display:none;}
+:root[data-layout="topo"] .upd-btn{width:auto;margin:0 0 0 8px;white-space:nowrap;}
+:root[data-layout="topo"] .main{padding-top:20px;}
+@media (max-width:1280px){:root[data-layout="topo"] .nav-item{font-size:0;gap:0;padding:0 12px;}:root[data-layout="topo"] .crew-name{display:none;}:root[data-layout="topo"] .crew-item{padding:4px;}}
+/* seletor de estrutura */
+.lay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+.lay-opt{cursor:pointer;border-radius:14px;padding:8px;background:var(--card-2);border:1.5px solid var(--line);text-align:left;transition:.18s;color:var(--text);font:inherit;}
+.lay-opt:hover{transform:translateY(-2px);border-color:var(--line-2);} .lay-opt.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(var(--blue-rgb),.2);}
+.lay-prev{height:56px;border-radius:9px;background:var(--bg);border:1px solid var(--line);position:relative;overflow:hidden;}
+.lay-prev i{position:absolute;background:var(--card-3);border-radius:3px;} .lay-prev .a{background:var(--blue);}
+.lay-opt b{display:block;font-size:12.5px;margin-top:7px;} .lay-opt small{display:block;font-size:11px;color:var(--text-3);margin-top:1px;}
+.sec-sub{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin:18px 0 0;}
+.snd-row{display:flex;align-items:center;gap:10px;margin-top:8px;padding:11px 13px;border-radius:13px;background:var(--card-2);border:1px solid var(--line);}
+.snd-row div{flex:1;font-size:13px;font-weight:600;} .snd-row small{display:block;font-weight:400;color:var(--text-3);font-size:11.5px;margin-top:1px;}
+.tgl{width:40px;height:23px;border-radius:20px;background:var(--card-3);border:0;position:relative;cursor:pointer;transition:.2s;flex:none;} .tgl::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s;} .tgl.on{background:var(--blue);} .tgl.on::after{left:20px;}
+:root[data-layout="topo"] .nav-item{white-space:nowrap;}:root[data-layout="compacta"] .me-card{position:relative;}:root[data-layout="compacta"] .me-gear{position:absolute;right:-6px;bottom:-4px;transform:scale(.8);}
+
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1816,12 +1861,40 @@ function applyTheme(){
   if (t === 'azul') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
 }
 function setTheme(id){ settings.theme = id; applyTheme(); save(); renderThemeCard(); }
+const LAYOUTS = [
+  { id:'lateral', name:'Lateral', d:'Menu à esquerda', prev:'<i style="left:5px;top:5px;bottom:5px;width:14px"></i><i class="a" style="left:25px;top:8px;width:34px;height:7px"></i><i style="left:25px;top:20px;right:6px;bottom:6px"></i>' },
+  { id:'topo', name:'Topo', d:'Menu em barra', prev:'<i style="left:5px;right:5px;top:5px;height:9px"></i><i class="a" style="left:9px;top:8px;width:20px;height:3px"></i><i style="left:5px;top:19px;right:5px;bottom:5px"></i>' },
+  { id:'compacta', name:'Compacta', d:'Só ícones', prev:'<i style="left:5px;top:5px;bottom:5px;width:7px"></i><i class="a" style="left:7px;top:9px;width:3px;height:3px"></i><i style="left:18px;top:8px;right:6px;bottom:6px"></i>' }
+];
+function applyLayout(){
+  const l = LAYOUTS.find(x => x.id === settings.layout) ? settings.layout : 'lateral';
+  if (l === 'lateral') document.documentElement.removeAttribute('data-layout'); else document.documentElement.setAttribute('data-layout', l);
+  document.querySelectorAll('.nav-item').forEach(n => { n.title = n.textContent.trim(); });
+}
+function setLayout(id){ settings.layout = id; applyLayout(); save(); renderThemeCard(); }
+let AUDIO = null;
+function playPing(){
+  try {
+    AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state === 'suspended') AUDIO.resume();
+    const t = AUDIO.currentTime;
+    [[784, 0], [1175, .14], [1568, .28]].forEach(([f, d]) => {
+      const o = AUDIO.createOscillator(), g = AUDIO.createGain(); o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.22, t + d + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d + .45);
+      o.connect(g); g.connect(AUDIO.destination); o.start(t + d); o.stop(t + d + .5);
+    });
+  } catch (e) {}
+}
+function toggleSound(){ settings.sound = settings.sound === false; save(); renderThemeCard(); if (settings.sound !== false) playPing(); }
 function renderThemeCard(){
-  const cur = THEMES.find(x => x.id === settings.theme) ? settings.theme : 'azul';
-  $('theme-card').innerHTML = `<div class="card-head"><span class="card-label">Tema do aplicativo</span></div>
-    <div class="note" style="margin:-8px 0 0">Escolha o visual do app. A cor de destaque muda junto.</div>
-    <div class="theme-grid">${THEMES.map(t => `<button class="theme-opt ${cur === t.id ? 'on' : ''}" onclick="setTheme('${t.id}')">
-      <div class="theme-prev" style="background:${t.p[0]}"><i class="tp-side" style="background:${t.p[1]}"></i><div class="tp-main"><i class="tp-card" style="background:${t.p[2]}"></i><i class="tp-acc" style="background:${t.p[3]}"></i></div></div><b>${t.name}</b></button>`).join('')}</div>`;
+  const cur = THEMES.find(x => x.id === settings.theme) ? settings.theme : 'azul', lay = LAYOUTS.find(x => x.id === settings.layout) ? settings.layout : 'lateral';
+  $('theme-card').innerHTML = `<div class="card-head"><span class="card-label">Aparência</span></div>
+    <div class="sec-sub" style="margin-top:0">Estrutura do app</div>
+    <div class="lay-grid">${LAYOUTS.map(l => `<button class="lay-opt ${lay === l.id ? 'on' : ''}" onclick="setLayout('${l.id}')"><div class="lay-prev">${l.prev}</div><b>${l.name}</b><small>${l.d}</small></button>`).join('')}</div>
+    <div class="sec-sub">Cor do tema</div>
+    <div class="theme-grid" style="margin-top:10px">${THEMES.map(t => `<button class="theme-opt ${cur === t.id ? 'on' : ''}" onclick="setTheme('${t.id}')">
+      <div class="theme-prev" style="background:${t.p[0]}"><i class="tp-side" style="background:${t.p[1]}"></i><div class="tp-main"><i class="tp-card" style="background:${t.p[2]}"></i><i class="tp-acc" style="background:${t.p[3]}"></i></div></div><b>${t.name}</b></button>`).join('')}</div>
+    <div class="sec-sub">Sons</div>
+    <div class="snd-row"><div>Som das provocações<small>Toca quando seu amigo te provocar</small></div><button class="btn sm" onclick="playPing()">Testar</button><button class="tgl ${settings.sound !== false ? 'on' : ''}" onclick="toggleSound()" aria-label="Ativar som"></button></div>`;
 }
 function renderXpCard(){
   let h = 0, qp = 0, ch = 0, right = 0, wrong = 0, bonus = 0, mx = 0;
@@ -2558,7 +2631,7 @@ function migrate(){
   if (!Array.isArray(settings.warSeen)) settings.warSeen = [];
 }
 async function init(){
-  await loadData(); migrate(); applyTheme(); recompute();
+  await loadData(); migrate(); applyTheme(); applyLayout(); recompute();
   $('rh-date').value = CTX.todayKey; $('rq-date').value = CTX.todayKey;
   $('rh-date').max = CTX.todayKey; $('rq-date').max = CTX.todayKey;
   navigate('home'); renderAll(); renderTimerUI();
@@ -2620,6 +2693,7 @@ function handleIncoming(e){
     settings.tauntSeen[t.id] = 1;
     const ks = Object.keys(settings.tauntSeen); if (ks.length > 80) delete settings.tauntSeen[ks[0]];
     settings.tauntLog.push({ id:t.id, dir:'in', name:e.name, text:t.text, ts:t.ts || Date.now() }); settings.tauntLog = settings.tauntLog.slice(-30);
+    if (settings.sound !== false) playPing();
     showPop({ kind:'taunt', k:'Provocação', title:e.name + ' mandou:', text:t.text, ent:crewEntity(e), reply:e.id, ms:12000 });
   });
 }
