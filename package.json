@@ -1,7 +1,7 @@
 {
   "name": "trilha",
   "productName": "Trilha",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "description": "Trilha — estudos, XP e duelo com a tripulação",
   "main": "main.js",
   "author": "Rafael",
